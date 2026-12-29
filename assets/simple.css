@@ -410,7 +410,7 @@ table {
 
 figure > table {
   width: max-content;
-  margin: 0;
+  margin: 0 auto;
 }
 
 td,
@@ -579,8 +579,16 @@ figure {
   overflow-x: auto;
 }
 
+figure > a:has(> img, > picture > img) {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
 figure > img,
-figure > picture > img {
+figure > picture > img,
+figure > a > img,
+figure > a > picture > img {
   display: block;
   margin-inline: auto;
 }
@@ -645,6 +653,14 @@ pre code {
   background: none;
   margin: 0;
   padding: 0;
+}
+
+/* Links that wrap code (common on docs sites) otherwise show code-coloured
+   text with an accent-coloured underline. Colour the whole link like the code,
+   so the underline matches the text it sits under. */
+a:has(> code),
+a:visited:has(> code) {
+  color: var(--code);
 }
 
 /* Progress bars */
